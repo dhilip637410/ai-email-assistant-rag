@@ -1,0 +1,230 @@
+{
+  "id": "setupOnce0000001",
+  "name": "00 - Setup (run once)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "aa0efe67-b583-4e75-acff-f357720b8dcd",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "23e35545-4f80-4918-b08e-fb54ef46e5af",
+      "name": "Write Sheet Headers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR_GOOGLE_SHEET_ID/values/Sheet1!A1:O1?valueInputOption=RAW",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"values\":[[\"Date\",\"From\",\"Subject\",\"Category\",\"Priority\",\"Summary\",\"Draft Reply\",\"Status\",\"Lead Score\",\"Confidence\",\"Name\",\"Company\",\"Phone\",\"Budget\",\"Message ID\"]]}",
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bgyycGTlRCzV5zUp",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "a61d0bb7-8804-4571-9da0-dc64907985b9",
+      "name": "Create Label 1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "label",
+        "operation": "create",
+        "name": "AI/Sales Lead",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aeu8j43Obk4LlUPS",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "1f285577-2185-411a-aec7-5b76a36f489a",
+      "name": "Create Label 2",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resource": "label",
+        "operation": "create",
+        "name": "AI/Support",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aeu8j43Obk4LlUPS",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e0abb341-3c49-4d6e-a923-092ae6e4d900",
+      "name": "Create Label 3",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "label",
+        "operation": "create",
+        "name": "AI/Needs Review",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aeu8j43Obk4LlUPS",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "2e904af1-653d-4f6a-8003-fe1ca3b7947e",
+      "name": "Create Label 4",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "resource": "label",
+        "operation": "create",
+        "name": "AI/Other",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aeu8j43Obk4LlUPS",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "919ea08f-d2da-46a8-9f45-eccb1fc54466",
+      "name": "List Labels",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1340,
+        0
+      ],
+      "parameters": {
+        "resource": "label",
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aeu8j43Obk4LlUPS",
+          "name": "Gmail account"
+        }
+      },
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Write Sheet Headers": {
+      "main": [
+        [
+          {
+            "node": "Create Label 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Label 1": {
+      "main": [
+        [
+          {
+            "node": "Create Label 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Label 2": {
+      "main": [
+        [
+          {
+            "node": "Create Label 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Label 3": {
+      "main": [
+        [
+          {
+            "node": "Create Label 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Label 4": {
+      "main": [
+        [
+          {
+            "node": "List Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Write Sheet Headers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "sheetId": "YOUR_GOOGLE_SHEET_ID",
+  "alertEmail": "you@example.com",
+  "labels": {
+    "AI/Sales Lead": "Label_x",
+    "AI/Support": "Label_x",
+    "AI/Needs Review": "Label_x",
+    "AI/Other": "Label_x"
+  }
+}

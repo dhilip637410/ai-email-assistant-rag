@@ -1,0 +1,10 @@
+# Never commit secrets or local run output
+*.env
+.env*
+client_secret*.json
+n8n/backup/
+n8n/*-run.json
+n8n/*.err
+node_modules/
+n8n/config.local.json
+n8n/labels.json
